@@ -1,7 +1,7 @@
 import OpenAI from 'openai';
 
 
-const apiKey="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";
+const apiKey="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";
 
 
 const openai = new OpenAI({
