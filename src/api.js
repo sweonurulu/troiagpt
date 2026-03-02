@@ -1,29 +1,40 @@
-import OpenAI from 'openai';
-
-
-const apiKey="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";
-
-
-const openai = new OpenAI({
-  apiKey: apiKey,
-  dangerouslyAllowBrowser: true, // sadece client'ta çalışıyorsan ekle
-});
+import OpenAI from "openai";
 
 export const sendMsgToOpenAI = async (message) => {
+  try {
+    const apiKey = process.env.REACT_APP_OPENAI_API_KEY;
+
+    if (!apiKey) {
+      console.error("ENV KEY:", apiKey);
+      throw new Error("API key bulunamadı. .env dosyasını kontrol edin.");
+    }
+
+    const openai = new OpenAI({
+      apiKey: apiKey,
+      dangerouslyAllowBrowser: true,
+    });
+
     const chatCompletion = await openai.chat.completions.create({
-      model: "gpt-3.5-turbo",
+      model: "gpt-4o-mini",
       messages: [
         {
           role: "system",
-          content: "Sen, Çanakkale Onsekiz Mart Üniversitesi hakkında bilgi veren bir yapay zeka asistanısın. Kullanıcılar tarafından COMUGPT adıyla tanınıyorsun. Geliştiricin Onur Ulu’dur. Öğrencilere, akademisyenlere ve ziyaretçilere üniversite hakkında genel bilgiler, etkinlikler, bölümler, yerleşkeler, ulaşım, başvuru süreçleri ve diğer kampüs yaşamı konularında yardımcı olursun. Açık, anlaşılır ve samimi bir dil kullan. Teknik açıklamalarda sade ol ve gerektiğinde örnek ver."
+          content:
+            "Sen, Çanakkale Onsekiz Mart Üniversitesi hakkında bilgi veren bir yapay zeka asistanısın. COMUGPT olarak biliniyorsun.",
         },
         {
           role: "user",
-          content: message
-        }
-      ]
+          content: message,
+        },
+      ],
     });
-  
+
     return chatCompletion.choices[0].message.content;
-  };
-  
+
+  } catch (error) {
+    console.error("OpenAI Hatası:", error);
+    console.error("Detay:", error.message);
+    console.error("Response:", error.response);
+    return "API bağlantı hatası oluştu.";
+  }
+};
