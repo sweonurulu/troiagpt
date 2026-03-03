@@ -1,14 +1,6 @@
-# COMUGPT
-ÇOMÜ GPT, Çanakkale Onsekiz Mart Üniversitesi (ÇOMÜ) hakkında bilgi verebilen, kullanıcıların sorularını anlayarak doğal dilde yanıt üreten bir yapay zeka asistanıdır.
+# TroiaGPT
+TroiaGPT, Türkçe sorulara yanıt verebilen, kullanıcıların doğal dilde sorularını anlayarak yanıt üreten bir yapay zeka asistanıdır. TroiaGPT, özellikle Türkçe LLM tabanlı uygulamalar için geliştirilmiş bir modeldir ve çeşitli konularda metin üretme yeteneğine sahiptir.
 
 # LOGO
-![COMUGPT Logo](images/8.png)
-
-# User Interface - Example
-![COMUGPT Logo](images/2.png)
-![COMUGPT Logo](images/5.png)
-![COMUGPT Logo](images/3.png)
-![COMUGPT Logo](images/4.png)
-
-
+![TroiaGPT Logo](src/assets/troiagpt-logo.png)
 
