@@ -8,7 +8,7 @@ import saved from "./assets/bookmark.svg";
 import rocket from "./assets/rocket.svg";
 import sendbtn from "./assets/send.svg";
 import nouserlogo from "./assets/nonuser.jpg";
-import { sendMsgToOpenAI } from './api.js'; // TroiaGPT fonksiyonunu kullan
+import { sendMsgToTroiaGPT } from './api.js'; // TroiaGPT fonksiyonunu kullan
 
 function App() {
 
@@ -33,7 +33,7 @@ function App() {
     const userMessage = { text, isBot: false };
     setMessages(prev => [...prev, userMessage]);
 
-    const res = await sendMsgToOpenAI(text);
+    const res = await sendMsgToTroiaGPT(text);
     const botMessage = { text: res, isBot: true };
     setMessages(prev => [...prev, botMessage]);
   };
@@ -51,7 +51,7 @@ function App() {
     const userMessage = { text, isBot: false };
     setMessages(prev => [...prev, userMessage]);
 
-    const res = await sendMsgToOpenAI(text);
+    const res = await sendMsgToTroiaGPT(text);
     const botMessage = { text: res, isBot: true };
     setMessages(prev => [...prev, botMessage]);
   };

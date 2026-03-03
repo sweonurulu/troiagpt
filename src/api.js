@@ -1,6 +1,6 @@
 import OpenAI from "openai";
 
-export const sendMsgToOpenAI = async (message) => {
+export const sendMsgToTroiaGPT = async (message) => {
   try {
     const apiKey = process.env.REACT_APP_OPENAI_API_KEY;
 
@@ -15,12 +15,12 @@ export const sendMsgToOpenAI = async (message) => {
     });
 
     const chatCompletion = await openai.chat.completions.create({
-      model: "gpt-4o-mini",
+      model: "gpt-4o-mini", // Kendi TroiaGPT modelin varsa burayı değiştir
       messages: [
         {
           role: "system",
           content:
-            "Sen, Çanakkale Onsekiz Mart Üniversitesi hakkında bilgi veren bir yapay zeka asistanısın. COMUGPT olarak biliniyorsun.",
+            "Sen TroiaGPT olarak görev yapan, Türkçe sorulara yanıt veren bir yapay zeka asistanısın.",
         },
         {
           role: "user",
@@ -32,9 +32,9 @@ export const sendMsgToOpenAI = async (message) => {
     return chatCompletion.choices[0].message.content;
 
   } catch (error) {
-    console.error("OpenAI Hatası:", error);
+    console.error("TroiaGPT Hatası:", error);
     console.error("Detay:", error.message);
     console.error("Response:", error.response);
-    return "API bağlantı hatası oluştu.";
+    return "TroiaGPT ile bağlantı hatası oluştu.";
   }
 };
